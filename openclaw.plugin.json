@@ -1,0 +1,28 @@
+{
+  "id": "openclaw-memory-cdc",
+  "name": "Memory CDC",
+  "description": "Change Data Capture for agent memory via NATS event streams",
+  "version": "0.1.0",
+  "skills": ["./skills/MEMORY_CDC"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": ["hub", "leaf"],
+        "default": "hub",
+        "description": "NATS topology mode: hub runs an embedded server, leaf connects to an existing hub"
+      },
+      "port": {
+        "type": "number",
+        "default": 4222,
+        "description": "Port for the embedded NATS server (hub mode only)"
+      },
+      "hub": {
+        "type": "string",
+        "description": "NATS hub URL to connect to (leaf mode only, e.g. nats://hub.tailscale:4222)"
+      }
+    }
+  }
+}
